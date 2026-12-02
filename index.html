@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09172D">
+<title>Scores Exacts Fiables</title>
+
+<style>
+:root {
+  --navy: #09172D;
+  --navy-light: #102542;
+  --yellow: #F5C542;
+  --white: #FFFFFF;
+  --muted: #B8C4D5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.logo span { color: var(--yellow); }
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--yellow); }
+
+.nav-button {
+  background: var(--yellow);
+  color: var(--navy);
+  padding: 11px 17px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 0 60px;
+  background: linear-gradient(120deg, #09172D, #102542);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(35px, 5vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+h1 span { color: var(--yellow); }
+
+.hero-text p {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 27px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy);
+  padding: 15px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.primary-button:hover {
+  background: #FFDA68;
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-image {
+  min-height: 330px;
+  border-radius: 12px;
+  background:
+    linear-gradient(0deg, rgba(9,23,45,.3), rgba(9,23,45,.05)),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85")
+    center/cover;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* SERVICES */
+
+.services {
+  padding: 65px 0;
+  background: #0C1D35;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.section-heading h2 span { color: var(--yellow); }
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service-card {
+  background: var(--navy-light);
+  padding: 25px 22px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  transition: .2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--yellow);
+}
+
+.service-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: rgba(245,197,66,.13);
+  color: var(--yellow);
+  border-radius: 8px;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.service-card h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* COMMUNITY */
+
+.community { padding: 60px 0; }
+
+.community-box {
+  background: var(--navy-light);
+  border: 1px solid rgba(255,255,255,.1);
+  border-left: 4px solid var(--yellow);
+  border-radius: 9px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.community-box h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.community-box h2 span { color: var(--yellow); }
+
+.community-box p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 550px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid rgba(255,255,255,.09);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer strong { color: var(--white); }
+
+.legal {
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+/* ANIMATION DISCRÈTE */
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text, .hero-image, .service-card {
+  animation: appear .6s ease both;
+}
+
+@media (max-width: 760px) {
+  .navbar { min-height: 65px; }
+  .nav-links { display: none; }
+
+  .logo { font-size: 15px; }
+
+  .nav-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .hero { padding: 42px 0; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  h1 { font-size: 38px; }
+
+  .hero-text p { font-size: 14px; }
+
+  .hero-image { min-height: 210px; }
+
+  .services { padding: 45px 0; }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .service-card { padding: 19px; }
+
+  .community { padding: 42px 0; }
+
+  .community-box {
+    padding: 25px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .community-box h2 { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">SCORES <span>EXACTS</span></a>
+
+    <nav class="nav-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Nos services</a>
+      <a href="#communaute">Communauté</a>
+    </nav>
+
+    <a class="nav-button"
+       href="https://t.me/+0dj5pHjxoN42Yzlk"
+       target="_blank" rel="noopener">
+       Rejoindre Telegram
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
+
+    <div class="hero-text">
+      <span class="tag">Football • Analyses • Pronostics</span>
+
+      <h1>
+        Comprenez les matchs.<br>
+        <span>Analysez autrement.</span>
+      </h1>
+
+      <p>
+        Retrouvez des analyses de football, des études de rencontres
+        et des pronostics pour mieux comprendre les enjeux de chaque match.
+        Rejoignez notre communauté.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button"
+           href="https://t.me/+0dj5pHjxoN42Yzlk"
+           target="_blank" rel="noopener">
+          Rejoindre notre Telegram →
+        </a>
+
+        <a class="secondary-button" href="#services">
+          Découvrir nos services
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image" role="img"
+         aria-label="Stade de football"></div>
+
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="tag">Notre expertise</span>
+      <h2>Nos <span>services</span></h2>
+      <p>Des contenus dédiés aux passionnés de football.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <div class="service-icon">⚽</div>
+        <h3>Analyses des matchs</h3>
+        <p>Études des rencontres, des équipes et des statistiques disponibles.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Scores exacts</h3>
+        <p>Des pronostics de scores proposés à titre indicatif, sans garantie de résultat.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Pronostics du jour</h3>
+        <p>Une sélection de rencontres accompagnées de nos observations.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="community" id="communaute">
+  <div class="container">
+    <div class="community-box">
+      <div>
+        <span class="tag">Rejoignez-nous</span>
+        <h2>Intégrez notre <span>communauté</span></h2>
+        <p>
+          Retrouvez nos publications et nos analyses directement
+          sur Telegram. Rejoignez les passionnés de football.
+        </p>
+      </div>
+
+      <a class="primary-button"
+         href="https://t.me/+0dj5pHjxoN42Yzlk"
+         target="_blank" rel="noopener">
+        Accéder au groupe Telegram →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SCORES EXACTS FIABLES</strong>
+    <p>© 2026 — Tous droits réservés.</p>
+    <p class="legal">
+      +18 ans uniquement. Les pronostics ne garantissent aucun gain.
+      Jouez de manière responsable.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
